@@ -1,0 +1,6 @@
+---
+/** A paragraph whose URLs become links. */
+const { text } = Astro.props as { text: string };
+const parts = text.split(/(https:\/\/[^\s)）、。]+)/);
+---
+<p>{parts.map((p, i) => (i % 2 ? <a href={p}>{p.replace("https://", "")}</a> : p))}</p>

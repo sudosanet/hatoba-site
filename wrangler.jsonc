@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hatoba-site",
+  "compatibility_date": "2026-11-20",
+  // hatoba.sudosan.net（sudosan.net のゾーンに Workers のカスタムドメインとして付く）。workers.dev には出さない
+  "routes": [{ "pattern": "hatoba.sudosan.net", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

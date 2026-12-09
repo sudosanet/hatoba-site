@@ -1,0 +1,15 @@
+---
+import Doc from "./Doc.astro";
+import Text from "./Text.astro";
+import { sites, type Lang } from "../content";
+
+const p = sites[(Astro.props as { lang: Lang }).lang].privacy;
+---
+<Doc title={p.title} lead={p.lead} note={p.updated}>
+  {p.sections.map((x) => (
+    <section class="box">
+      <h2>{x.h}</h2>
+      {x.p.map((t) => <Text text={t} />)}
+    </section>
+  ))}
+</Doc>

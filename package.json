@@ -1,0 +1,34 @@
+{
+  "name": "hatoba-site",
+  "version": "1.0.0",
+  "description": "Hatoba website",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
+    "fonts": "sh scripts/fonts.sh",
+    "art": "python3 scripts/art.py"
+  },
+  "license": "Apache-2.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.21.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.21.0",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "wrangler": "4.166.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=26.13.1"
+  }
+}

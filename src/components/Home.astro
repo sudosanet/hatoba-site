@@ -1,0 +1,51 @@
+---
+import Shot from "./Shot.astro";
+import Sprite from "./Sprite.astro";
+import { REPO, sites, type Lang } from "../content";
+
+interface Props { lang: Lang }
+const s = sites[Astro.props.lang];
+const h = s.home;
+const tint = ["pink", "cyan", "yellow", "pink"];
+---
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1><span>{h.hero.title[0]}</span><br /><span>{h.hero.title[1]}</span></h1>
+      <p class="sub">{h.hero.sub}</p>
+      <div class="cta">
+        <span class="btn soon" role="note">{s.ui.soon}</span>
+        <a class="btn" href={REPO}>{s.ui.source}</a>
+      </div>
+    </div>
+    <div class="window"><Shot name={h.hero.shot} alt={h.hero.alt} eager /></div>
+  </div>
+  <div class="ground walk" aria-hidden="true">
+    <Sprite name="ren" row={2} class="walker" />
+    <Sprite name="cat" row={2} class="walker cat" />
+  </div>
+</section>
+
+<section id="features" class="wrap features" aria-labelledby="features-title">
+  <h2 id="features-title" class="title">{h.featuresTitle}</h2>
+  {h.features.map((f, i) => (
+    <article class:list={["feature", tint[i], { flip: i % 2 }]}>
+      <div class:list={["shots", { pair: f.shots.length > 1 }]}>
+        {f.shots.length > 1
+          ? f.shots.map((name, j) => <figure><figcaption>{[s.ui.original, s.ui.translated][j]}</figcaption><Shot name={name} alt={f.alts[j]} /></figure>)
+          : <Shot name={f.shots[0]} alt={f.alts[0]} />}
+      </div>
+      <div class="talk">
+        <Sprite name={f.sprite} class="idle" />
+        <div class="msg">
+          <h3 class="name">{f.name}</h3>
+          <p>{f.text}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+  <div class="msg req">
+    <h2 class="name">{h.requirements.h}</h2>
+    <p>{h.requirements.p}</p>
+  </div>
+</section>

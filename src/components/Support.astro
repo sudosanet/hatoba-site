@@ -1,0 +1,22 @@
+---
+import Doc from "./Doc.astro";
+import { ISSUES, sites, type Lang } from "../content";
+
+const s = sites[(Astro.props as { lang: Lang }).lang].support;
+---
+<Doc title={s.title} lead={s.lead}>
+  <section class="box">
+    <h2>{s.contact.h}</h2>
+    {s.contact.p.map((t) => <p>{t}</p>)}
+    <p><a class="btn" href={ISSUES + "/new"}>{s.contact.button}</a></p>
+  </section>
+  <section class="box">
+    <h2>{s.faqTitle}</h2>
+    {s.faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        {f.a.map((t) => <p>{t}</p>)}
+      </details>
+    ))}
+  </section>
+</Doc>

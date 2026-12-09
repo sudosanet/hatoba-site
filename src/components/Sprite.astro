@@ -1,0 +1,8 @@
+---
+import type { Sprite } from "../content";
+
+/** A 3x4 character sheet from the sample game. row: 0 down, 1 left, 2 right, 3 up. */
+interface Props { name: Sprite; row?: number; class?: string }
+const { name, row = 0, class: cls = "" } = Astro.props;
+---
+<span class:list={["sprite", cls]} style={`--sheet:url(/img/${name}.png);--row:${row}`} aria-hidden="true"></span>

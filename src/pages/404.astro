@@ -1,0 +1,17 @@
+---
+import Layout from "../components/Layout.astro";
+import Sprite from "../components/Sprite.astro";
+import { pathFor, sites } from "../content";
+const { en, ja } = sites;
+---
+<Layout lang="en" page="404" title="404">
+  <div class="wrap doc lost">
+    <Sprite name="cat" class="idle" />
+    <div class="msg">
+      <h1 class="name">{en.notFound.title}</h1>
+      <p>{en.notFound.text}</p>
+      <p lang="ja">{ja.notFound.title} {ja.notFound.text}</p>
+    </div>
+    <p class="cta"><a class="btn" href={pathFor("en")}>{en.ui.back}</a> <a class="btn" lang="ja" href={pathFor("ja")}>{ja.ui.back}</a></p>
+  </div>
+</Layout>

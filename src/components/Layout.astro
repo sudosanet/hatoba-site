@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+import { LANGS, SITE, REPO, ISSUES, LICENSE, PLAMO, MIN_OS, pathFor, sites, type Lang } from "../content";
+
+interface Props { lang: Lang; page?: string; title?: string }
+const { lang, page = "", title } = Astro.props;
+const s = sites[lang];
+const other: Lang = lang === "en" ? "ja" : "en";
+const url = new URL(pathFor(lang, page), SITE).href;
+const fullTitle = title ? `${title} — Hatoba` : s.meta.title;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Hatoba",
+  description: s.meta.description,
+  applicationCategory: "GameApplication",
+  operatingSystem: MIN_OS,
+  license: "https://www.apache.org/licenses/LICENSE-2.0",
+  url: new URL(pathFor(lang), SITE).href,
+  inLanguage: lang,
+};
+const nav = [
+  { href: pathFor(lang) + "#features", label: s.ui.features },
+  { href: pathFor(lang, "support/"), label: s.ui.support, page: "support/" },
+  { href: pathFor(lang, "privacy/"), label: s.ui.privacy, page: "privacy/" },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={s.meta.description} />
+    <meta name="theme-color" content="#6a4ec0" />
+    {page === "404" ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={url} />
+      {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathFor(l, page), SITE).href} />)}
+      <link rel="alternate" hreflang="x-default" href={new URL(pathFor("en", page), SITE).href} />
+    </>}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/icon-180.png" />
+    <link rel="preload" href="/fonts/dot.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hatoba" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={s.meta.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(`/img/og-${lang}.png`, SITE).href} />
+    <meta property="og:locale" content={lang === "ja" ? "ja_JP" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!page && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body>
+    <a href="#main" class="skip">{s.ui.skip}</a>
+    <header class="top">
+      <nav class="wrap bar" aria-label="Main">
+        <a href={pathFor(lang)} class="logo"><img src="/img/icon-180.png" alt="" width="32" height="32" />Hatoba</a>
+        <ul class="links">
+          {nav.map((n) => <li><a href={n.href} aria-current={n.page === page ? "page" : undefined}>{n.label}</a></li>)}
+          <li><a href={pathFor(other, page)} lang={other} hreflang={other} class="lang">{s.ui.otherLang}</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="wrap foot-in">
+        <ul class="links">
+          <li><a href={pathFor(lang, "support/")}>{s.ui.support}</a></li>
+          <li><a href={pathFor(lang, "privacy/")}>{s.ui.privacy}</a></li>
+          <li><a href={REPO}>GitHub</a></li>
+          <li><a href={ISSUES}>Issues</a></li>
+        </ul>
+        <p><a href={LICENSE}>{s.footer.license}</a> <a href={PLAMO}>{s.footer.plamo}</a></p>
+        <p>© 2026 sudosan</p>
+      </div>
+    </footer>
+  </body>
+</html>

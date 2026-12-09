@@ -1,0 +1,11 @@
+---
+/** A page of text: privacy and support. */
+interface Props { title: string; lead: string; note?: string }
+const { title, lead, note } = Astro.props;
+---
+<div class="wrap doc">
+  <h1 class="title">{title}</h1>
+  {note && <p class="note">{note}</p>}
+  <div class="msg lead"><p>{lead}</p></div>
+  <slot />
+</div>
