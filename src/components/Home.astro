@@ -44,6 +44,19 @@ const tint = ["pink", "cyan", "yellow", "pink"];
       </div>
     </article>
   ))}
+  <section id="tech" class="tech" aria-labelledby="tech-title">
+    <h2 id="tech-title" class="title">{h.tech.h}</h2>
+    <div class="msg lead"><p>{h.tech.lead}</p></div>
+    {h.tech.groups.map((g, i) => (
+      <div class="group">
+        <h3 class:list={["chip", tint[i]]}>{g.h}</h3>
+        <ul class="cards">
+          {g.items.map((x) => <li class="box"><h4>{x.h}</h4>{x.p.map((t) => <p>{t}</p>)}</li>)}
+        </ul>
+      </div>
+    ))}
+  </section>
+
   <section id="games" class="games" aria-labelledby="games-title">
     <h2 id="games-title" class="title">{h.games.h}</h2>
     <div class="msg lead"><p>{h.games.lead}</p></div>

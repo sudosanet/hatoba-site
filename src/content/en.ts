@@ -58,6 +58,38 @@ export const en: Site = {
         alts: ["Settings for network access and file rewriting"],
       },
     ],
+    tech: {
+      h: "How it works",
+      lead: "A look at what Hatoba does under the hood.",
+      groups: [
+        {
+          h: "Running games",
+          items: [
+            { h: "Light, on the Mac’s own engine", p: ["Hatoba doesn’t use the NW.js or Electron that ships with the game. It runs the game in the Mac’s WebKit, the engine behind Safari. A compatibility layer written in TypeScript provides the Node features games use, such as reading and writing files."] },
+            { h: "No unpacking", p: ["Hatoba reads zips appended to an exe, Enigma Virtual Box and asar archives itself. Nothing is extracted or copied to temporary files, and there’s no Wine."] },
+            { h: "Saves where Windows saves", p: ["Saves go where the Windows version puts them, so you can move saves between Windows and your Mac. Other writes are caught somewhere else, and the original folder stays unchanged."] },
+            { h: "Drawn at Retina resolution", p: ["RPG Maker MV and MZ games are drawn at twice the resolution. Even MZ’s Effekseer animations are lined up so they keep their place and size."] },
+          ],
+        },
+        {
+          h: "Translation",
+          items: [
+            { h: "An LLM on your Mac", p: ["The PLaMo 3 Translate (0.8B) model is converted to Core AI and runs on your Mac (published as swift-plamo-translate-coreai). It translates into 53 languages, and no text goes online."] },
+            { h: "Knows it’s a game", p: ["Color and icon codes survive translation. The speaker’s name and the last 8 lines of conversation serve as context, and choices and the names and descriptions of items and skills are translated too."] },
+            { h: "Text in images, too", p: ["Text drawn on buttons and pictures is read with macOS Vision and redrawn as a translated image (experimental)."] },
+            { h: "No waiting around", p: ["The message window shows the translation as it’s being written. Events and maps are translated ahead of time, and translations are kept per game, so the second time they appear at once."] },
+          ],
+        },
+        {
+          h: "Quality and safety",
+          items: [
+            { h: "waifu2x on the Neural Engine", p: ["Large images are upscaled 2x with waifu2x, using swift-waifu2x-coreai, a library we built to run it on the Neural Engine. The game still sees images at their original size (experimental)."] },
+            { h: "Inside the sandbox", p: ["Hatoba runs in the App Sandbox. Games’ network access is blocked with WebKit’s public API (WKContentRuleList), and running outside commands (child_process) is always off."] },
+            { h: "Open source", p: ["The source is published under the Apache License 2.0, so anyone can check what Hatoba does."] },
+          ],
+        },
+      ],
+    },
     games: {
       h: "Games you can play",
       lead: "Hatoba plays games released for Windows that are made with these engines.",

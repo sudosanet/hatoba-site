@@ -167,3 +167,15 @@ main { flex: 1; }
 .games h3 { font-size: 22px; margin: 18px 0 6px; color: var(--purple); }
 .games .note { font-size: 14px; color: #6b6185; }
 @media (max-width: 900px) { .engines, .pair2 { grid-template-columns: 1fr; } }
+
+/* how it works */
+.tech { margin-bottom: 56px; }
+.tech .lead { margin-bottom: 28px; }
+.group { margin-bottom: 20px; }
+.chip { display: inline-block; font-size: 20px; margin: 8px 0 14px; padding: 2px 14px; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); }
+.chip.pink { background: var(--pink); } .chip.cyan { background: var(--cyan); } .chip.yellow { background: var(--yellow); }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 24px; grid-template-columns: 1fr 1fr; }
+.cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+.cards h4 { font-family: var(--dot); font-weight: 400; font-size: 20px; line-height: 1.4; margin: 18px 0 6px; color: var(--purple); }
+.cards p { font-size: 16px; }
