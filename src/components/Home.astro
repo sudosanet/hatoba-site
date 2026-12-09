@@ -44,6 +44,18 @@ const tint = ["pink", "cyan", "yellow", "pink"];
       </div>
     </article>
   ))}
+  <section id="games" class="games" aria-labelledby="games-title">
+    <h2 id="games-title" class="title">{h.games.h}</h2>
+    <div class="msg lead"><p>{h.games.lead}</p></div>
+    <ul class="engines">
+      {h.games.engines.map((e) => <li class="box"><h3>{e.name}</h3><p>{e.p}</p></li>)}
+    </ul>
+    <div class="pair2">
+      {[h.games.packs, h.games.no].map((x) => <div class="box"><h3>{x.h}</h3>{x.p.map((t) => <p>{t}</p>)}</div>)}
+    </div>
+    <p class="note">{h.games.note}</p>
+  </section>
+
   <div class="msg req">
     <h2 class="name">{h.requirements.h}</h2>
     <p>{h.requirements.p}</p>

@@ -94,10 +94,10 @@ a.btn:hover::before, a.btn:focus-visible::before { opacity: 1; animation: blink 
 
 /* hero */
 .hero { background: var(--purple) url(/img/confetti.png) 0 0 / calc(192px * var(--s)) repeat; image-rendering: pixelated; color: #fff; padding-top: clamp(32px, 6vw, 72px); }
-.hero-in { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr 1.35fr; image-rendering: auto; }
+.hero-in { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr 1.2fr; image-rendering: auto; }
 @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; } }
-.hero h1 { font-size: clamp(28px, 3.6vw, 46px); margin: 0; text-shadow: 4px 4px 0 var(--ink); }
-.hero h1 span { display: inline-block; }
+.hero h1 { font-size: clamp(26px, 3vw, 40px); margin: 0; text-shadow: 4px 4px 0 var(--ink); }
+.hero h1 span { display: inline-block; white-space: nowrap; }
 .hero h1 span + span { color: var(--yellow); }
 .hero .sub { font-size: 19px; margin: 18px 0 26px; }
 .cta { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -158,3 +158,12 @@ details p { margin: 10px 0 0 24px; }
 .hero-in > *, .feature > *, .talk .msg { min-width: 0; }
 body { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; }
+
+/* games */
+.games { margin-bottom: 56px; }
+.games .lead { margin-bottom: 28px; }
+.engines { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 0 24px; grid-template-columns: repeat(3, 1fr); }
+.pair2 { display: grid; gap: 0 24px; grid-template-columns: 1fr 1fr; }
+.games h3 { font-size: 22px; margin: 18px 0 6px; color: var(--purple); }
+.games .note { font-size: 14px; color: #6b6185; }
+@media (max-width: 900px) { .engines, .pair2 { grid-template-columns: 1fr; } }

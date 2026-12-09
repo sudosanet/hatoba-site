@@ -14,6 +14,7 @@ export type Site = {
     hero: { title: [string, string]; sub: string; shot: Shot; alt: string };
     featuresTitle: string;
     features: { sprite: Sprite; name: string; text: string; shots: Shot[]; alts: string[] }[];
+    games: { h: string; lead: string; engines: { name: string; p: string }[]; packs: Section; no: Section; note: string };
     requirements: { h: string; p: string };
   };
   privacy: { title: string; updated: string; lead: string; sections: Section[] };

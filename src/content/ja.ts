@@ -5,7 +5,7 @@ export const ja: Site = {
   lang: "ja",
   meta: {
     title: "Hatoba — Windows の HTML5 ゲームを Mac で",
-    description: "Windows 向けの HTML5 ゲームを、フォルダを開くだけで Mac で遊べるアプリです。文章は Mac の中で翻訳できます。",
+    description: "Windows 向けの HTML5 ゲーム (RPGツクール MV・MZ、ティラノスクリプト) を、フォルダを開くだけで Mac で遊べるアプリです。文章は Mac の中で翻訳できます。",
   },
   ui: {
     skip: "本文へ",
@@ -58,7 +58,31 @@ export const ja: Site = {
         alts: ["ネット接続とファイルの書き換えの設定"],
       },
     ],
-    requirements: { h: "動作環境", p: `${MIN_OS} 以降の Mac で動きます。` },
+    games: {
+      h: "遊べるゲーム",
+      lead: "Windows 向けに配られている、次のエンジンで作られたゲームを遊べます。",
+      engines: [
+        { name: "RPGツクール MV", p: "Windows 向けに書き出したフォルダ (www フォルダと Game.exe があるもの) を開けます。" },
+        { name: "RPGツクール MZ", p: "Windows 向けに書き出したフォルダを開けます。" },
+        { name: "ティラノスクリプト", p: "Electron 版 (resources/app.asar があるもの) と NW.js 版のどちらも開けます。" },
+      ],
+      packs: {
+        h: "1 つの exe にまとめられたゲーム",
+        p: [
+          "上のエンジンのゲームなら、次の形で 1 つの exe にまとめられていても開けます。",
+          "exe の後ろに zip (package.nw) をつなげたもの。Enigma Virtual Box でまとめたもの。",
+        ],
+      },
+      no: {
+        h: "遊べないゲーム",
+        p: [
+          "ほかのエンジンのゲーム (RPGツクール 2000・2003・XP・VX・VX Ace、ウディタ、Unity など) は開けません。開くと「ゲームが見つからない」と表示されます。",
+          "Windows の DLL を使うプラグインや、オンラインの機能は動きません。",
+        ],
+      },
+      note: "記載している製品名は、各社の商標または登録商標です。Hatoba は、これらの開発元とは関係のない個人のアプリです。",
+    },
+    requirements: { h: "動作環境", p: `${MIN_OS} 以降の、Apple シリコンを搭載した Mac で動きます。` },
   },
   privacy: {
     title: "プライバシーポリシー",
@@ -122,8 +146,8 @@ export const ja: Site = {
       {
         q: "どんなゲームが遊べますか？",
         a: [
-          "Windows 向けに配られている HTML5 のゲームです。フォルダごと、または 1 つの exe にまとめられたゲームを開けます。",
-          "作り方によっては開けないゲームもあります。開けなかったときは、Issue で教えてください。",
+          "Windows 向けに配られている、RPGツクール MV・MZ とティラノスクリプトのゲームです。フォルダごと、または 1 つの exe にまとめられたゲームを開けます。",
+          "くわしくはトップページの「遊べるゲーム」を見てください。この 3 つのゲームなのに動かないときは、Issue で教えてください。",
         ],
       },
       {

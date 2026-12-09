@@ -5,7 +5,7 @@ export const en: Site = {
   lang: "en",
   meta: {
     title: "Hatoba — Play Windows HTML5 games on your Mac",
-    description: "Hatoba plays HTML5 games made for Windows on your Mac. Just open the game folder. It can also translate the game's text, right on your Mac.",
+    description: "Hatoba plays HTML5 games made for Windows (RPG Maker MV and MZ, TyranoScript) on your Mac. Just open the game folder. It can also translate the game's text, right on your Mac.",
   },
   ui: {
     skip: "Skip to content",
@@ -58,7 +58,31 @@ export const en: Site = {
         alts: ["Settings for network access and file rewriting"],
       },
     ],
-    requirements: { h: "Requirements", p: `A Mac with ${MIN_OS} or later.` },
+    games: {
+      h: "Games you can play",
+      lead: "Hatoba plays games released for Windows that are made with these engines.",
+      engines: [
+        { name: "RPG Maker MV", p: "Open the folder exported for Windows (the one with the www folder and Game.exe)." },
+        { name: "RPG Maker MZ", p: "Open the folder exported for Windows." },
+        { name: "TyranoScript", p: "Both the Electron build (with resources/app.asar) and the NW.js build open." },
+      ],
+      packs: {
+        h: "Games packed into a single exe",
+        p: [
+          "Games made with the engines above also open when they’re packed into one exe in these ways:",
+          "a zip (package.nw) appended to the exe, or an exe packed with Enigma Virtual Box.",
+        ],
+      },
+      no: {
+        h: "Games that won’t play",
+        p: [
+          "Games made with other engines (RPG Maker 2000, 2003, XP, VX and VX Ace, WOLF RPG Editor, Unity and others) don’t open. Hatoba says it can’t find a game.",
+          "Plugins that use Windows DLLs and online features don’t work.",
+        ],
+      },
+      note: "Product names are trademarks or registered trademarks of their owners. Hatoba is an independent app, not affiliated with their developers.",
+    },
+    requirements: { h: "Requirements", p: `A Mac with Apple silicon and ${MIN_OS} or later.` },
   },
   privacy: {
     title: "Privacy Policy",
@@ -122,8 +146,8 @@ export const en: Site = {
       {
         q: "Which games can I play?",
         a: [
-          "HTML5 games released for Windows. Open the game folder, or a game packed into a single exe.",
-          "Some games are built in ways Hatoba can’t open yet. If one doesn’t open, please tell us in an issue.",
+          "Games released for Windows that are made with RPG Maker MV, RPG Maker MZ or TyranoScript. Open the game folder, or a game packed into a single exe.",
+          "See “Games you can play” on the home page for details. If one of these games doesn’t work, please tell us in an issue.",
         ],
       },
       {
